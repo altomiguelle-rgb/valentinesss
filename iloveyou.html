@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Forever 💖</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  animation: bgPulse 6s infinite alternate;
+}
+
+@keyframes bgPulse {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.15); }
+}
+
+/* Floating Hearts Background */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 0.7; }
+  100% { transform: translateY(-100vh) scale(1.6); opacity: 0; }
+}
+
+/* Heart Confetti */
+.heartConfetti {
+  position: absolute;
+  font-size: 22px;
+  animation: explode 3s linear forwards;
+}
+
+@keyframes explode {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-100vh) scale(1.8) rotate(720deg); opacity: 0; }
+}
+
+/* Sparkle Trail */
+.sparkle {
+  position: absolute;
+  pointer-events: none;
+  font-size: 14px;
+  animation: sparkleFade 1s linear forwards;
+}
+
+@keyframes sparkleFade {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.5); }
+}
+
+/* Card */
+.card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  padding: 35px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(255,255,255,0.4);
+  max-width: 420px;
+  animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform: scale(0.8);}
+  to {opacity:1; transform: scale(1);}
+}
+
+h1 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+#typeText {
+  min-height: 70px;
+  margin: 15px 0;
+  font-size: 15px;
+}
+
+button {
+  padding: 12px 25px;
+  margin: 8px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background: #ff2e63;
+  color: white;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+#yesBtn:hover {
+  box-shadow: 0 0 25px #ff2e63;
+}
+
+#noBtn {
+  background: white;
+  color: #ff2e63;
+}
+
+#loveLetter {
+  display: none;
+  margin-top: 15px;
+  animation: pop 1s ease forwards;
+}
+
+@keyframes pop {
+  from {transform: scale(0); opacity:0;}
+  to {transform: scale(1); opacity:1;}
+}
+
+.photo img {
+  width: 100%;
+  border-radius: 15px;
+  margin-top: 10px;
+}
+
+.gif img {
+  width: 120px;
+  margin-top: 10px;
+}
+
+/* Start Screen */
+#startScreen {
+  position: absolute;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+#startBtn {
+  padding: 15px 30px;
+  border-radius: 30px;
+  border: none;
+  font-size: 18px;
+  background: white;
+  color: #ff2e63;
+  cursor: pointer;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="pasilyo.mp4" type="audio/mpeg">
+</audio>
+
+<div id="startScreen">
+  <h1>Hi My Love 💖</h1>
+  <p>I have a request, can u open this for me bb?</p>
+  <button id="startBtn">Open It 💌</button>
+</div>
+
+<div class="card">
+  <h1>Will You Be My Valentine? 💕</h1>
+  <div id="typeText"></div>
+
+  <button id="yesBtn">Yes 💖</button>
+  <button id="noBtn">No 😢</button>
+
+  <div id="loveLetter">
+    <p>
+      THANK YOU SO MUCH MY LOVE U THE BEST, I PROMISE THAT I WILL
+      LOVE U EVERYDAY AND MAKE SURE THAT U ARE OKAY BABY!! I LOVE YOU MORE THAN U KNOW💍💖
+    </p>
+
+    <div class="photo">
+      <img src="MIGGYTRIXIE.jpg" alt="Us Together">
+    </div>
+
+    <div class="gif">
+      <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExd2I4aXEweXRqcjBjMXpoeGs0OXhmdmxuM3AyZG1hY2VpYjR0YnVsbiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1j9n4i0Brf7mrFAgqG/giphy.gif">
+    </div>
+  </div>
+</div>
+
+<script>
+// Start
+document.getElementById("startBtn").onclick = function() {
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("bgMusic").play();
+};
+
+// Typewriter
+const text = "Pls say yes! i love u so much baby this for u as a comsci bf heheheh";
+let i = 0;
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("typeText").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 40);
+  }
+}
+typeWriter();
+
+// Runaway No
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random() * 80 + "%";
+  noBtn.style.top = Math.random() * 80 + "%";
+});
+
+// YES BUTTON LOVE EXPLOSION
+document.getElementById("yesBtn").onclick = function() {
+  document.getElementById("loveLetter").style.display = "block";
+  massiveHeartExplosion();
+};
+
+// Floating hearts background
+function createHearts() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}
+setInterval(createHearts, 400);
+
+// MASSIVE HEART CONFETTI
+function massiveHeartExplosion() {
+  for (let i = 0; i < 200; i++) {
+    const heart = document.createElement("div");
+    heart.classList.add("heartConfetti");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = Math.random() * 100 + "vh";
+    heart.style.animationDuration = (2 + Math.random() * 2) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }
+}
+
+// Sparkle cursor
+document.addEventListener("mousemove", function(e) {
+  const sparkle = document.createElement("div");
+  sparkle.classList.add("sparkle");
+  sparkle.innerHTML = "✨";
+  sparkle.style.left = e.pageX + "px";
+  sparkle.style.top = e.pageY + "px";
+  document.body.appendChild(sparkle);
+  setTimeout(() => sparkle.remove(), 1000);
+});
+</script>
+
+</body>
+</html>
